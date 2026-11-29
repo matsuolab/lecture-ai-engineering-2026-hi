@@ -13,6 +13,7 @@
 | GitHub Copilot (Free पर्याप्त है) | कोड सुझाव और चैट। | Free योजना में प्रति माह सुझावों और चैट की सीमा है |
 | Gemini API (Google AI Studio की मुफ्त योजना) | LLM को कॉल करना। **व्यक्तिगत** Google खाते से कुंजी बनाएँ और Codespaces secret `GEMINI_API_KEY` में दें | मुफ्त योजना में प्रति मिनट और प्रति दिन सीमा है (नीचे "पूर्वापेक्षाएँ और सीमाएँ" देखें) |
 | Google Colab (T4 GPU, मुफ्त योजना) | केवल Lecture 02 में LoRA प्रशिक्षण | GPU समय सीमित है। काम पूरा होने पर रनटाइम हटाएँ |
+| पाठ्यक्रम का दिया AWS खाता | लेक्चर 07 की डिप्लॉयमेंट। `aws sso login` से साइन इन करें | AWS संसाधनों पर शुल्क है। अभ्यास और होमवर्क के बाद क्लीनअप करें |
 
 अपने कंप्यूटर पर चलाने के लिए Python 3.12 और [uv](https://docs.astral.sh/uv/) स्थापित करें, `uv sync --frozen` चलाएँ और पर्यावरण चर `GEMINI_API_KEY` सेट करें।
 
@@ -55,10 +56,14 @@ uv run python -m scripts.build_rag_index
 
 उसी प्रयोग वाले DB को दोबारा बनाने के लिए निर्माण के कमांड में `--rebuild` जोड़ें। साथ दिए गए DB पर लौटने के लिए `unset AIE_RAG_DB` चलाएँ। Tree मोड (`--tree`) और पूरी सामग्री एक साथ देने वाले मोड (`--full-context`) को खोज DB की आवश्यकता नहीं है।
 
+## लेक्चर 07 — AWS पर चैट ऐप डिप्लॉय करें
+
+[अभ्यास और होमवर्क](lectures/07/problem.md) और [उत्तर टेम्पलेट](lectures/07/answer.md) देखें। [simplechat](simplechat/) को Terraform और Bedrock से डिप्लॉय करें। लेक्चर सिंक करने के बाद Terraform और AWS CLI के लिए Codespaces कंटेनर फिर बनाएँ। [ऐप का README](simplechat/README.md) कमांड दिखाता है।
+
 ## संरचना
 
 ```
-.devcontainer/   Codespaces का वातावरण (Python 3.12, uv, Node.js; शुरू होने पर uv sync --frozen)
+.devcontainer/   Codespaces का वातावरण (Python 3.12, uv, Node.js, Terraform, AWS CLI; शुरू होने पर uv sync --frozen)
 .github/workflows/test.yml  हर PR पर परीक्षण चलाता है (fork में Actions टैब से सक्रिय करना होगा)
 app/
   config.py      मॉडल का नाम और API कुंजी पढ़ता है
@@ -85,6 +90,7 @@ notebooks/       Lecture 02: Google Colab में चलने वाली Lo
 scripts/
   build_rag_index.py Lecture 05: सामग्री की एम्बेडिंग बनाकर खोज DB तैयार करें
   make_sft_dataset.py Lecture 02: प्रशिक्षण डेटा तैयार करें
+simplechat/      लेक्चर 07 का AWS चैट ऐप
 tests/           परीक्षण (API कुंजी आवश्यक नहीं)
 pyproject.toml / uv.lock  निर्भरताएँ और उनके तय संस्करण
 ```
@@ -95,7 +101,7 @@ pyproject.toml / uv.lock  निर्भरताएँ और उनके त
 2. अभ्यास और होमवर्क करके `lectures/NN/answer.md` भरें।
 3. push करें और **अपने ही fork में** कार्य ब्रांच → `main` के लिए PR बनाएँ।
 
-होमवर्क के तीन स्तर हैं: "बुनियादी", "कार्यान्वयन" और "उन्नत"। इनमें से किसी एक को पूरा करना पर्याप्त है।
+होमवर्क के तीन स्तर हैं: "बुनियादी", "कार्यान्वयन" और "उन्नत"। इनमें से किसी एक को पूरा करना पर्याप्त है। लेक्चर 07 में बुनियादी, कार्यान्वयन, उन्नत 1 और उन्नत 2 क्रम से करें और जितना हुआ हो उतना जमा करें।
 
 ## पूर्वापेक्षाएँ और सीमाएँ
 
