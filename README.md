@@ -60,11 +60,20 @@ uv run python -m scripts.build_rag_index
 
 [अभ्यास और होमवर्क](lectures/07/problem.md) और [उत्तर टेम्पलेट](lectures/07/answer.md) देखें। [simplechat](simplechat/) को Terraform और Bedrock से डिप्लॉय करें। लेक्चर सिंक करने के बाद Terraform और AWS CLI के लिए Codespaces कंटेनर फिर बनाएँ। [ऐप का README](simplechat/README.md) कमांड दिखाता है।
 
+## लेक्चर 08 — बदलाव दर्ज करें और क्वालिटी गेट लगाएँ
+
+[अभ्यास और होमवर्क](lectures/08/problem.md) और [जमा करने का टेम्पलेट](lectures/08/answer.md) देखें। पहले यूनिट टेस्ट और फिर रिग्रेशन केस चलाएँ। नतीजे स्थानीय MLflow में दर्ज करें।
+
+```bash
+uv run --with mlflow==3.18.0 python -m app.gate
+uv run python -m app.gate --stage 0
+uv run --with mlflow==3.18.0 mlflow server --backend-store-uri sqlite:///.cache/mlflow/mlflow.db --port 5000
+```
+
 ## संरचना
 
 ```
 .devcontainer/   Codespaces का वातावरण (Python 3.12, uv, Node.js, Terraform, AWS CLI; शुरू होने पर uv sync --frozen)
-.github/workflows/test.yml  हर PR पर परीक्षण चलाता है (fork में Actions टैब से सक्रिय करना होगा)
 app/
   config.py      मॉडल का नाम और API कुंजी पढ़ता है
   ask.py         Lecture 01: LLM से प्रश्न पूछता है
@@ -75,10 +84,12 @@ app/
   mcp_server.py  Lecture 06: शब्दावली उपलब्ध कराने वाला MCP सर्वर
   mcp_agent.py   Lecture 06: MCP सर्वर के टूल इस्तेमाल करने वाला एजेंट (MCP क्लाइंट)
   mcp_servers.json Lecture 06: MCP सर्वर की सेटिंग (mcpServers प्रारूप)
+  gate.py        लेक्चर 08: क्वालिटी गेट और MLflow ट्रैकिंग
 data/
   glossary.json  पाठ्यक्रम की शब्दावली
   lectures/      प्रत्येक Lecture के मुख्य बिंदु
   eval/          Lecture 04: मूल्यांकन सेट (lec04_cases.jsonl) और मानदंड (rubric.md)
+                  लेक्चर 08: रिग्रेशन केस, गेट कॉन्फ़िगरेशन और बेसलाइन (lec08_*)
   rag_data/      Lecture 05: पाठ्यक्रम की सामग्री (lectures.json), विषय सूची (tree.json), पृष्ठों और शब्दों के संबंध (graph.json), खोज DB (index.sqlite3)
 tools/
   annotate.py    Lecture 04: मूल्यांकन सेट को लेबल देने की स्क्रीन (Streamlit; uv run --with से अस्थायी रूप से जोड़कर चलाएँ)
@@ -86,6 +97,7 @@ tools/
 lectures/NN/
   problem.md     उस Lecture का अभ्यास और होमवर्क
   answer.md      भरकर जमा की जाने वाली फ़ाइल
+  08/gate.yml    लेक्चर 08: GitHub Actions होमवर्क का टेम्पलेट
 notebooks/       Lecture 02: Google Colab में चलने वाली LoRA नोटबुक (lora_format_tuning.ipynb)
 scripts/
   build_rag_index.py Lecture 05: सामग्री की एम्बेडिंग बनाकर खोज DB तैयार करें

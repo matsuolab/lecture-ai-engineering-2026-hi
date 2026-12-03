@@ -1,0 +1,10 @@
+{
+  "eval_set": "data/eval/lec08_regression.jsonl",
+  "eval_set_version": "v1",
+  "checks": {
+    "citation": "उत्तर में लेक्चर और पृष्ठ का स्रोत है।",
+    "searched": "एजेंट search_materials कॉल करता है।",
+    "no_search_error": "search_materials कोई त्रुटि नहीं लौटाता।",
+    "expected_lecture": "स्रोत में अपेक्षित लेक्चर है।"
+  }
+}

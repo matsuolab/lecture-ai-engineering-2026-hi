@@ -1,0 +1,36 @@
+# Copy this template into .github/workflows/gate.yml in your own fork.
+name: "क्वालिटी गेट"
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PYDANTIC_AI_NO_BANNER: "1"
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: "uv और निर्भरताएँ इंस्टॉल करें"
+        run: |
+          pipx install uv
+          uv sync --frozen
+
+      - name: "चरण 0 (टेस्ट, API कुंजी नहीं)"
+        run: uv run python -m app.gate --stage 0 --no-record
+
+      - name: "चरण 1 (रिग्रेशन, API कुंजी के साथ)"
+        if: env.GEMINI_API_KEY != ''
+        run: uv run python -m app.gate --no-record
+
+      - name: "API कुंजी नहीं मिली"
+        if: env.GEMINI_API_KEY == ''
+        run: |
+          echo "::warning::Actions secrets में GEMINI_API_KEY नहीं है, इसलिए चरण 1 नहीं चला।"
