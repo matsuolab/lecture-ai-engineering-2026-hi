@@ -7,9 +7,9 @@ import '@aws-amplify/ui-react/styles.css';
 import axios from 'axios';
 import './App.css';
 
-// 設定を読み込む関数
+// कॉन्फ़िगरेशन लोड करें।
 const loadConfig = () => {
-  // ウィンドウオブジェクトから設定を取得
+  // window ऑब्जेक्ट से कॉन्फ़िगरेशन पढ़ें।
   if (window.REACT_APP_CONFIG) {
     return {
       apiEndpoint: window.REACT_APP_CONFIG.apiEndpoint,
@@ -19,7 +19,7 @@ const loadConfig = () => {
     };
   }
 
-  // 環境変数から設定を取得（ローカル開発用。frontend/.env.local に VITE_ で始まる名前で書く）
+  // लोकल डेवलपमेंट के लिए frontend/.env.local में VITE_ वैरिएबल सेट करें।
   return {
     apiEndpoint: import.meta.env.VITE_API_ENDPOINT || 'YOUR_API_ENDPOINT',
     userPoolId: import.meta.env.VITE_USER_POOL_ID || 'YOUR_USER_POOL_ID',
@@ -28,10 +28,10 @@ const loadConfig = () => {
   };
 };
 
-// 設定を取得
+// कॉन्फ़िगरेशन पढ़ें।
 const config = loadConfig();
 
-// Amplify設定（リージョンは userPoolId に含まれる）
+// Amplify कॉन्फ़िगर करें। रीजन userPoolId में शामिल है।
 Amplify.configure({
   Auth: {
     Cognito: {
@@ -42,7 +42,7 @@ Amplify.configure({
   },
 });
 
-// ChatInterfaceコンポーネントの定義
+// ChatInterface कंपोनेंट परिभाषित करें।
 function ChatInterface({ signOut, user }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -50,7 +50,7 @@ function ChatInterface({ signOut, user }) {
   const [error, setError] = useState(null);
   const messagesEndRef = useRef(null);
 
-  // メッセージが追加されたら自動スクロール
+  // नए मैसेज जुड़ने पर अपने आप स्क्रॉल करें।
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
@@ -59,7 +59,7 @@ function ChatInterface({ signOut, user }) {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // チャットメッセージभेजें
+  // चैट मैसेज भेजें।
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!input.trim()) return;
@@ -71,7 +71,7 @@ function ChatInterface({ signOut, user }) {
     setError(null);
 
     try {
-      // 認証トークンを取得
+      // ऑथेंटिकेशन टोकन लें।
       const { tokens } = await fetchAuthSession();
       const idToken = tokens?.idToken?.toString();
       if (!idToken) {
@@ -186,8 +186,8 @@ function ChatInterface({ signOut, user }) {
 
 function App() {
   return (
-    // サインアップは Cognito 側で禁止しているので、「Create Account」タブを出さない。
-    // ログインできるのは、terraform.tfvars の allowed_emails のアドレスだけ。
+    // Cognito में सेल्फ़-साइन-अप बंद है, इसलिए Create Account टैब छिपाएँ।
+    // सिर्फ़ terraform.tfvars की allowed_emails सूची में मौजूद पते साइन-इन कर सकते हैं।
     <Authenticator hideSignUp>
       {({ signOut, user }) => (
         <ChatInterface signOut={signOut} user={user} />

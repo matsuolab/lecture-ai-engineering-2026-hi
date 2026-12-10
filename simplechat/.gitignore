@@ -1,7 +1,7 @@
-# 第7回: simplechat 用（パスはこのフォルダからの相対パス）
+# लेक्चर 07 की simplechat फ़ाइलें। पाथ इस फ़ोल्डर के सापेक्ष हैं।
 
 # Terraform
-# .terraform.lock.hcl（provider のバージョン固定）は Git で共有する
+# प्रोवाइडर के वर्शन तय रखने के लिए .terraform.lock.hcl को Git में रखें।
 **/.terraform/*
 *.tfstate
 *.tfstate.*
@@ -16,16 +16,16 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 terraform/.build/
-# state バケットの設定（アカウント ID を含むため各自で作成する）
+# स्टेट बकेट की सेटिंग। इसमें खाता ID है, इसलिए हर यूज़र इसे खुद बनाए।
 terraform/backend.hcl
 
-# 画面（React）の依存関係とビルド結果
-# frontend/package-lock.json（依存パッケージの版の固定）は Git で共有する
+# React की डिपेंडेंसी और बिल्ड आउटपुट
+# डिपेंडेंसी के वर्शन तय रखने के लिए frontend/package-lock.json को Git में रखें।
 frontend/node_modules/
 frontend/build/
-# ローカル開発用の設定（VITE_ で始まる環境変数）
+# लोकल डेवलपमेंट की सेटिंग (VITE_ से शुरू होने वाले एनवायरनमेंट वैरिएबल)
 frontend/.env*.local
 
-# Lambda のテスト結果など
+# Lambda के टेस्ट आउटपुट और मिलती-जुलती फ़ाइलें
 response.json
 *.log

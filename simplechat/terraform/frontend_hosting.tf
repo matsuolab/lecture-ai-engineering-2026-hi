@@ -1,16 +1,16 @@
 # ------------------------------------------------------------
-# 画面配信：S3（画面ファイルの保存）＋ CloudFront（CDN）
+# फ़्रंटएंड होस्टिंग: S3 फ़ाइलें रखता है और CloudFront उन्हें सर्व करता है।
 # ------------------------------------------------------------
 
-# 画面ファイル（HTML・JS・CSS）を置く S3 バケット
+# फ़्रंटएंड फ़ाइलों (HTML, JS और CSS) का S3 बकेट
 resource "aws_s3_bucket" "website" {
   bucket_prefix = "${var.project_name}-web-"
 
-  # terraform destroy 時に、中のファイルごとバケットを削除する（演習用の設定）
+  # इस अभ्यास में terraform destroy बकेट और उसकी सभी फ़ाइलें हटाता है।
   force_destroy = true
 }
 
-# バケットを直接公開しない（CloudFront 経由でのみ読ませる）
+# बकेट निजी रखें और सिर्फ़ CloudFront के ज़रिए पढ़ने दें।
 resource "aws_s3_bucket_public_access_block" "website" {
   bucket = aws_s3_bucket.website.id
 
@@ -31,7 +31,7 @@ resource "aws_s3_bucket_cors_configuration" "website" {
   }
 }
 
-# CloudFront から S3 へ署名付きでアクセスするための設定（Origin Access Control）
+# CloudFront से S3 तक साइन्ड एक्सेस (Origin Access Control)
 resource "aws_cloudfront_origin_access_control" "website" {
   name                              = "${var.project_name}-oac-${data.aws_caller_identity.current.account_id}"
   description                       = "OAC for ${var.project_name} website bucket"
@@ -40,13 +40,13 @@ resource "aws_cloudfront_origin_access_control" "website" {
   signing_protocol                  = "sigv4"
 }
 
-# AWS が用意しているキャッシュポリシー（静的ファイル向け）
+# स्टैटिक फ़ाइलों के लिए AWS की कैश पॉलिसी
 data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
 }
 
-# AWS が用意しているセキュリティヘッダーのポリシー。
-# HTTPS の強制（HSTS）、ほかのサイトの枠内への表示の禁止（X-Frame-Options）などを付ける
+# AWS की मैनेज की हुई सिक्योरिटी हेडर पॉलिसी इस्तेमाल करें।
+# यह दूसरी सुरक्षा के साथ HTTPS (HSTS) लागू करती है और फ़्रेमिंग (X-Frame-Options) रोकती है।
 data "aws_cloudfront_response_headers_policy" "security_headers" {
   name = "Managed-SecurityHeadersPolicy"
 }
@@ -75,7 +75,7 @@ resource "aws_cloudfront_distribution" "website" {
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
   }
 
-  # SPA（シングルページアプリ）のため、存在しないパスは index.html を返す
+  # सिंगल-पेज ऐप में पाथ की फ़ाइल न मिले तो index.html लौटाएँ।
   custom_error_response {
     error_code         = 403
     response_code      = 200
@@ -99,7 +99,7 @@ resource "aws_cloudfront_distribution" "website" {
   }
 }
 
-# この CloudFront ディストリビューションからの読み取りだけを許可するバケットポリシー
+# सिर्फ़ इस CloudFront डिस्ट्रिब्यूशन को पढ़ने की अनुमति देने वाली बकेट पॉलिसी
 data "aws_iam_policy_document" "website_bucket" {
   statement {
     sid       = "AllowCloudFrontServicePrincipalReadOnly"

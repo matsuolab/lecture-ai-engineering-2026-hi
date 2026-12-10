@@ -1,17 +1,17 @@
 variable "aws_region" {
-  description = "デプロイ先の AWS रीजन"
+  description = "डिप्लॉयमेंट का AWS रीजन"
   type        = string
   default     = "us-east-1"
 }
 
 variable "allowed_account_ids" {
-  description = "適用を許可する AWS खाता ID のリスト。null の場合は制限しない"
+  description = "डिप्लॉयमेंट के लिए अनुमत AWS खाता ID की सूची। null देने से पाबंदी हटती है।"
   type        = list(string)
   default     = null
 }
 
 variable "allowed_emails" {
-  description = "ログインできるユーザーのメールアドレスのリスト。ここにないアドレスではサインアップもログインもできない"
+  description = "साइन-इन के लिए अनुमत ईमेल पते। बाकी पतों से साइन-अप या साइन-इन नहीं हो सकता।"
   type        = list(string)
 
   validation {
@@ -36,7 +36,7 @@ variable "allowed_emails" {
 }
 
 variable "project_name" {
-  description = "リソース名の接頭辞とタグに使うプロジェクト名（英小文字・数字・ハイフン）"
+  description = "संसाधनों के नाम के प्रीफ़िक्स और टैग के लिए प्रोजेक्ट का नाम (छोटे ASCII अक्षर, अंक और हाइफ़न)"
   type        = string
   default     = "simplechat"
 
@@ -47,27 +47,27 @@ variable "project_name" {
 }
 
 variable "model_id" {
-  description = "Lambda から呼び出す Bedrock のモデル ID（推論プロファイル ID）"
+  description = "Lambda जिस Bedrock मॉडल को कॉल करती है उसका ID (इन्फ़रेंस प्रोफ़ाइल ID)"
   type        = string
   default     = "us.amazon.nova-lite-v1:0"
 }
 
-# 第 7 回の授業のための一時的な仕組み。最終課題などでは利用不可。
-# 共有のロールは宿題提出期限のあとに消える。
+# लेक्चर 07 के लिए अस्थायी व्यवस्था। फ़ाइनल प्रोजेक्ट में इसका इस्तेमाल न करें।
+# होमवर्क की समय-सीमा के बाद साझा भूमिका हटा दी जाती है।
 variable "shared_bedrock_role_arn" {
-  description = "このアカウントで Bedrock がまだ使えないときに Lambda が使う、共有の Bedrock のロール（空にすると使わない）"
+  description = "इस खाते में Bedrock उपलब्ध न होने पर Lambda की साझा Bedrock भूमिका (खाली रखने से बंद रहती है)"
   type        = string
   default     = "arn:aws:iam::801829805030:role/simplechat-shared-bedrock"
 }
 
 variable "lambda_timeout_seconds" {
-  description = "チャット用 Lambda のタイムアウト（秒）"
+  description = "चैट Lambda की टाइमआउट अवधि सेकंड में"
   type        = number
   default     = 30
 }
 
 variable "log_retention_days" {
-  description = "Lambda のログ（CloudWatch Logs）の保持日数"
+  description = "CloudWatch Logs में Lambda लॉग रखने की अवधि दिनों में"
   type        = number
   default     = 7
 }

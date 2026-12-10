@@ -1,5 +1,5 @@
-# Terraform 本体と provider（クラウドを操作するための接続部品）のバージョンを固定する。
-# 実際に使うバージョンは .terraform.lock.hcl に記録され、Git で共有する。
+# Terraform और क्लाउड संसाधन मैनेज करने वाले उसके प्रोवाइडर के वर्शन तय करें।
+# चुने गए प्रोवाइडर वर्शन .terraform.lock.hcl में दर्ज होते हैं और Git से शेयर किए जाते हैं।
 terraform {
   required_version = ">= 1.10.0, < 2.0.0"
 
@@ -14,11 +14,11 @@ terraform {
     }
   }
 
-  # state（構成と実物の対応を記録するデータ）は、自分の AWS アカウントの
-  # S3 バケットに保存する。Codespace を削除しても state は失われない。
-  # バケット名などは backend.hcl に書き、次のように読み込む:
+  # स्टेट कॉन्फ़िगरेशन और असली संसाधनों का संबंध दर्ज करता है।
+  # यह आपके AWS खाते के S3 बकेट में रहता है और Codespace हटाने पर भी बना रहता है।
+  # बकेट और दूसरी वैल्यू backend.hcl में सेट करें, फिर इसे इस तरह लोड करें:
   #   terraform init -backend-config=backend.hcl
-  # backend.hcl は scripts/setup-state-bucket.sh が作成する。
-  # use_lockfile = true により、S3 上のロックファイルで同時実行を防ぐ。
+  # scripts/setup-state-bucket.sh, backend.hcl बनाती है।
+  # use_lockfile = true एक साथ चलने वाले ऑपरेशन रोकने के लिए S3 लॉक फ़ाइल इस्तेमाल करता है।
   backend "s3" {}
 }

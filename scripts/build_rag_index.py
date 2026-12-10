@@ -14,8 +14,8 @@ from app import retrieval as r
 
 
 def embedding_text(page: dict) -> str:
-    """पृष्ठ के पाठ में Lecture, अध्याय और शीर्षक जोड़कर इंडेक्स का इनपुट बनाएँ।"""
-    return (f"第{page['lecture']}回 {page['document_title']}\n{page['section']}\n"
+    """पृष्ठ के पाठ में लेक्चर, अध्याय और शीर्षक जोड़कर इंडेक्स का इनपुट बनाएँ।"""
+    return (f"लेक्चर {page['lecture']} {page['document_title']}\n{page['section']}\n"
             f"{page['title']}\n{page['content']}")
 
 

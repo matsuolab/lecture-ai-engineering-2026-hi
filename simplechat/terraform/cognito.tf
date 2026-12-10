@@ -1,19 +1,19 @@
 # ------------------------------------------------------------
-# 認証：Amazon Cognito ユーザープール
+# ऑथेंटिकेशन: Amazon Cognito यूज़र पूल
 # ------------------------------------------------------------
 resource "aws_cognito_user_pool" "chatbot" {
   name = "${var.project_name}-user-pool"
 
-  # メールアドレスでサインインする
+  # साइन-इन के लिए ईमेल पते इस्तेमाल करें।
   username_attributes      = ["email"]
   auto_verified_attributes = ["email"]
 
-  # 利用者自身のサインアップは許可しない。
-  # ユーザーは、下の aws_cognito_user で allowed_emails のアドレスだけを作る。
+  # सेल्फ़-साइन-अप बंद करें।
+  # aws_cognito_user से सिर्फ़ allowed_emails वाले पतों के यूज़र बनाएँ।
   admin_create_user_config {
     allow_admin_create_user_only = true
 
-    # 招待メール（仮パスワードの期限は既定の 7 日）
+    # आमंत्रण ईमेल (अस्थायी पासवर्ड डिफ़ॉल्ट रूप से सात दिन में एक्सपायर होता है)
     invite_message_template {
       email_subject = "simplechat: temporary password"
       email_message = "Your username is {username} and temporary password is {####}"
@@ -29,8 +29,8 @@ resource "aws_cognito_user_pool" "chatbot" {
     require_symbols   = false
   }
 
-  # メールアドレス（ユーザー名を兼ねる）を変えるときは、新しいアドレスの確認が済むまで
-  # 今のアドレスを使い続ける（確認していないアドレスでログインできないようにする）
+  # जब साइन-इन नाम वाला ईमेल पता बदले,
+  # तो नया पता वेरिफ़ाई होने तक पुराना पता सक्रिय रखें।
   user_attribute_update_settings {
     attributes_require_verification_before_update = ["email"]
   }
@@ -61,10 +61,10 @@ resource "aws_cognito_user_pool" "chatbot" {
   }
 }
 
-# ログインできるユーザー（terraform.tfvars の allowed_emails）
-# 作成すると、Cognito がそのアドレスに仮パスワードを書いた招待メールを送る。
-# 初めてログインするときに、画面で新しいパスワードを決める。
-# パスワードは Terraform に渡さない（渡すと state に平文で残るため）。
+# साइन-इन के लिए अनुमत यूज़र (terraform.tfvars में allowed_emails)
+# Cognito नए यूज़र को अस्थायी पासवर्ड के साथ आमंत्रण भेजता है।
+# पहली बार साइन-इन करते समय यूज़र नया पासवर्ड तय करता है।
+# Terraform को पासवर्ड न दें, क्योंकि वे स्टेट में सादे टेक्स्ट के रूप में सेव हो जाएँगे।
 resource "aws_cognito_user" "allowed" {
   count = length(var.allowed_emails)
 
@@ -82,23 +82,23 @@ resource "aws_cognito_user_pool_client" "chatbot" {
   name         = "${var.project_name}-client"
   user_pool_id = aws_cognito_user_pool.chatbot.id
 
-  generate_secret = false # ブラウザ（SPA）から使うためシークレットなし
+  generate_secret = false # ब्राउज़र क्लाइंट (SPA) में क्लाइंट सीक्रेट इस्तेमाल नहीं होता।
 
-  # 画面（Amplify）は SRP という方式でログインする。
-  # パスワードをそのまま送る方式（USER_PASSWORD_AUTH）は使わないので許可しない。
-  # Cognito のログイン画面（Hosted UI）と OAuth も使わないので設定しない。
+  # फ़्रंटएंड Amplify और SRP से साइन-इन करता है।
+  # डायरेक्ट पासवर्ड ऑथेंटिकेशन (USER_PASSWORD_AUTH) बंद रखें।
+  # Cognito Hosted UI और OAuth इस्तेमाल नहीं होते।
   explicit_auth_flows = [
     "ALLOW_USER_SRP_AUTH",
     "ALLOW_REFRESH_TOKEN_AUTH",
   ]
   supported_identity_providers = ["COGNITO"]
 
-  # ログインに失敗したとき、「そのユーザーがいない」とは答えない。
-  # （どのメールアドレスが登録されているかを、外から調べられないようにする）
+  # साइन-इन विफल हो तो यूज़र मौजूद है या नहीं, यह न बताएँ।
+  # इससे बाहरी लोग पता नहीं लगा सकते कि कौन से ईमेल पते रजिस्टर हैं।
   prevent_user_existence_errors = "ENABLED"
 
-  # email はユーザープールの必須の属性なので、書き込みの許可から外せない。
-  # 変更されたときの扱いは、ユーザープールの user_attribute_update_settings で決める
+  # Cognito के लिए email ज़रूरी है। इसे लिखे जा सकने वाले एट्रिब्यूट में रखें।
+  # user_attribute_update_settings तय करता है कि इस एट्रिब्यूट में बदलाव कैसे होगा।
   read_attributes  = ["email", "email_verified", "name", "phone_number"]
   write_attributes = ["email", "name", "phone_number"]
 }

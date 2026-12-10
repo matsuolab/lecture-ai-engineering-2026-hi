@@ -1,11 +1,11 @@
 # ------------------------------------------------------------
-# アプリの処理：AWS Lambda（lambda/index.py）
+# ऐप का बैकएंड: AWS Lambda (lambda/index.py)
 # ------------------------------------------------------------
 locals {
   chat_function_name = "${var.project_name}-chat"
 }
 
-# Lambda が引き受ける実行ロール
+# Lambda की एक्ज़ीक्यूशन भूमिका
 data "aws_iam_policy_document" "lambda_assume_role" {
   statement {
     actions = ["sts:AssumeRole"]
@@ -22,13 +22,13 @@ resource "aws_iam_role" "chat_lambda" {
   assume_role_policy = data.aws_iam_policy_document.lambda_assume_role.json
 }
 
-# CloudWatch Logs へログを書き込む権限（AWS 管理ポリシー）
+# CloudWatch Logs में लॉग लिखने की अनुमति (AWS की मैनेज की हुई पॉलिसी)
 resource "aws_iam_role_policy_attachment" "chat_lambda_basic" {
   role       = aws_iam_role.chat_lambda.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
-# Bedrock のモデルを呼び出す権限
+# Bedrock मॉडल कॉल करने की अनुमति
 data "aws_iam_policy_document" "chat_lambda_bedrock" {
   statement {
     actions = [
@@ -38,7 +38,7 @@ data "aws_iam_policy_document" "chat_lambda_bedrock" {
     resources = ["*"]
   }
 
-  # 共有の Bedrock のロールを引き受ける権限（第 7 回の授業のための一時的な仕組み）
+  # लेक्चर 07 में अस्थायी रूप से साझा Bedrock भूमिका अपनाने की अनुमति।
   dynamic "statement" {
     for_each = var.shared_bedrock_role_arn == "" ? [] : [var.shared_bedrock_role_arn]
     content {
@@ -54,14 +54,14 @@ resource "aws_iam_role_policy" "chat_lambda_bedrock" {
   policy = data.aws_iam_policy_document.chat_lambda_bedrock.json
 }
 
-# ロググループを Terraform で管理し、保持期間を設定する。
-# （Lambda 任せで自動作成させると、terraform destroy 後もログが残る）
+# Terraform में लॉग ग्रुप मैनेज करें और उसकी रिटेंशन अवधि तय करें।
+# Lambda अपने आप लॉग ग्रुप बनाए तो वह terraform destroy के बाद भी बचा रहेगा।
 resource "aws_cloudwatch_log_group" "chat_lambda" {
   name              = "/aws/lambda/${local.chat_function_name}"
   retention_in_days = var.log_retention_days
 }
 
-# lambda/ ディレクトリを zip にまとめる
+# lambda/ डायरेक्टरी को ZIP आर्काइव में पैकेज करें।
 data "archive_file" "chat_lambda" {
   type        = "zip"
   source_dir  = "${path.module}/../lambda"

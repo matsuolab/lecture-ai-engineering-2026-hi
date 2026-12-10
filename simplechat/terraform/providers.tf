@@ -1,12 +1,12 @@
 provider "aws" {
   region = var.aws_region
 
-  # 想定外のアカウントへ適用しないための安全装置。
-  # terraform.tfvars で自分のアカウント ID を指定すると、別アカウントの
-  # 認証情報で plan / apply したときにエラーで止まる。
+  # Terraform को गलती से किसी दूसरे खाते में संसाधन डिप्लॉय करने से रोकें।
+  # अगर terraform.tfvars में आपका AWS खाता ID है, तो Terraform
+  # दूसरे खाते के क्रेडेंशियल से plan और apply नहीं चलने देता।
   allowed_account_ids = var.allowed_account_ids
 
-  # このプロバイダーで作るすべてのリソースに付けるタグ
+  # इस प्रोवाइडर के बनाए सभी संसाधनों के टैग
   default_tags {
     tags = {
       Project     = var.project_name
@@ -16,6 +16,6 @@ provider "aws" {
   }
 }
 
-# 実行先（アカウント・リージョン）を確認するためのデータソース
+# डिप्लॉयमेंट खाते और रीजन के डेटा सोर्स
 data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}

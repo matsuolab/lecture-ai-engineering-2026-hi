@@ -2,44 +2,44 @@
 import json
 import os
 import boto3
-import re  # 正規表現モジュールをインポート
+import re  # रेगुलर एक्सप्रेशन मॉड्यूल इंपोर्ट करें।
 from datetime import datetime, timedelta, timezone
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
 
-# Lambda コンテキストからリージョンを抽出する関数
+# Lambda कॉन्टेक्स्ट से रीजन निकालें।
 def extract_region_from_arn(arn):
-    # ARN 形式: arn:aws:lambda:region:account-id:function:function-name
+    # ARN का फ़ॉर्मैट: arn:aws:lambda:region:account-id:function:function-name
     match = re.search('arn:aws:lambda:([^:]+):', arn)
     if match:
         return match.group(1)
-    return "us-east-1"  # デフォルト値
+    return "us-east-1"  # डिफ़ॉल्ट रीजन
 
-# グローバル変数としてクライアントを初期化（初期値）
+# हैंडलर चलने से पहले ग्लोबल क्लाइंट इनिशियलाइज़ करें।
 bedrock_client = None
 bedrock_region = None
 
-# モデルID
+# मॉडल ID
 MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-lite-v1:0")
 
 # ------------------------------------------------------------
-# 共有の Bedrock への切り替え
-# 第 7 回の授業のための一時的な仕組み。最終課題などでは利用不可。
-# 共有のロールは宿題提出期限のあとに消える。
+# साझा Bedrock एक्सेस पर स्विच करना
+# लेक्चर 07 के लिए अस्थायी व्यवस्था। फ़ाइनल प्रोजेक्ट में इसका इस्तेमाल न करें।
+# होमवर्क की समय-सीमा के बाद साझा भूमिका हटा दी जाती है।
 #
-# 自分のアカウントで Bedrock がまだ使えない（アカウントの確認中、または 1 日の
-# トークン数の枠が 0）ときだけ、運営のアカウントにある共有のロールを引き受けて、
-# そちらの Bedrock を呼ぶ。使えるのは Amazon Nova のモデルだけ。
+# अगर आपके खाते में Bedrock उपलब्ध नहीं है (सत्यापन बाकी है या दैनिक टोकन
+# कोटा शून्य है), तो पाठ्यक्रम टीम के खाते में साझा भूमिका अपनाएँ
+# और वहाँ Bedrock कॉल करें। सिर्फ़ Amazon Nova मॉडल उपलब्ध हैं।
 # ------------------------------------------------------------
 SHARED_BEDROCK_ROLE_ARN = os.environ.get("SHARED_BEDROCK_ROLE_ARN", "")
-use_shared_bedrock = False   # 一度切り替えたら、この Lambda が動いている間は共有のほうを使う
+use_shared_bedrock = False   # स्विच करने के बाद यह Lambda इंस्टेंस साझा एक्सेस इस्तेमाल करता रहेगा।
 shared_bedrock_client = None
 shared_bedrock_expiration = None
 
 
 def cannot_use_own_bedrock(error):
-    # 自分のアカウントの Bedrock が使えないことを表すエラーかどうか
+    # जाँचें कि क्या त्रुटि बताती है कि इस खाते में Bedrock उपलब्ध नहीं है।
     if not isinstance(error, ClientError):
         return False
     code = error.response.get("Error", {}).get("Code", "")
@@ -49,8 +49,8 @@ def cannot_use_own_bedrock(error):
 
 
 def get_shared_bedrock_client():
-    # 共有のロールを引き受け、その一時的な認証情報で Bedrock のクライアントを作る。
-    # 認証情報は 1 時間で切れるので、残りが 5 分を切ったら作り直す
+    # साझा भूमिका अपनाकर उसके अस्थायी क्रेडेंशियल से Bedrock क्लाइंट बनाएँ।
+    # क्रेडेंशियल एक घंटे में एक्सपायर होते हैं। पाँच मिनट से कम बचें तो उन्हें रीफ़्रेश करें।
     global shared_bedrock_client, shared_bedrock_expiration
     now = datetime.now(timezone.utc)
     if shared_bedrock_client is None or shared_bedrock_expiration - now < timedelta(minutes=5):
@@ -71,7 +71,7 @@ def get_shared_bedrock_client():
 
 
 def invoke_bedrock(**kwargs):
-    # まず自分のアカウントの Bedrock を呼び、使えないときだけ共有のほうに切り替える
+    # पहले अपने खाते में Bedrock कॉल करें। उपलब्ध न होने पर ही साझा एक्सेस लें।
     global use_shared_bedrock
     if not use_shared_bedrock:
         try:
@@ -84,11 +84,11 @@ def invoke_bedrock(**kwargs):
             use_shared_bedrock = True
     return get_shared_bedrock_client().invoke_model(**kwargs)
 
-# 1 回のリクエストで受け付ける量の上限（Bedrock の料金が増えすぎないようにする）
-MAX_MESSAGE_CHARS = 4000     # 1 つのメッセージの文字数
-MAX_HISTORY_MESSAGES = 20    # モデルに送る会話の履歴の数（古いものから捨てる）
+# Bedrock की लागत सीमित रखने के लिए एक अनुरोध का आकार तय करें।
+MAX_MESSAGE_CHARS = 4000     # एक मैसेज में अक्षर
+MAX_HISTORY_MESSAGES = 20    # मॉडल को भेजे जाने वाले हिस्ट्री मैसेज, सबसे पुराने पहले हटाएँ
 
-# 画面に返す HTTP ヘッダー（CORS）
+# फ़्रंटएंड के लिए HTTP रिस्पॉन्स हेडर (CORS)
 RESPONSE_HEADERS = {
     "Content-Type": "application/json",
     "Access-Control-Allow-Origin": "*",
@@ -97,7 +97,7 @@ RESPONSE_HEADERS = {
 }
 
 
-# リクエストの内容に誤りがあるときに使う例外（400 を返す）
+# अमान्य अनुरोध का एक्सेप्शन (HTTP 400 लौटाता है)।
 class BadRequest(Exception):
     pass
 
@@ -110,7 +110,7 @@ def make_response(status_code, body):
     }
 
 
-# リクエストボディを確かめ、メッセージと会話履歴を取り出す
+# रिक्वेस्ट बॉडी की जाँच करके मैसेज और बातचीत की हिस्ट्री निकालें।
 def parse_request(event):
     try:
         body = json.loads(event.get('body') or '')
@@ -135,8 +135,8 @@ def parse_request(event):
                 or len(msg["content"]) > MAX_MESSAGE_CHARS):
             raise BadRequest("conversationHistory has an invalid message")
 
-    # 新しいほうから MAX_HISTORY_MESSAGES 件だけ使う。
-    # 会話はユーザーの発言から始める必要があるので、先頭の assistant は捨てる
+    # सिर्फ़ सबसे नए MAX_HISTORY_MESSAGES मैसेज रखें।
+    # बातचीत यूज़र से शुरू होनी चाहिए, इसलिए शुरुआत में असिस्टेंट के मैसेज हटा दें।
     history = conversation_history[-MAX_HISTORY_MESSAGES:]
     while history and history[0]["role"] != "user":
         history = history[1:]
@@ -146,35 +146,35 @@ def parse_request(event):
 
 def lambda_handler(event, context):
     try:
-        # コンテキストから実行リージョンを取得し、クライアントを初期化
+        # कॉन्टेक्स्ट से एक्ज़ीक्यूशन रीजन लेकर क्लाइंट इनिशियलाइज़ करें।
         global bedrock_client, bedrock_region
         if bedrock_client is None:
             bedrock_region = extract_region_from_arn(context.invoked_function_arn)
-            # 再試行は 1 回まで（共有の Bedrock に切り替えるまでに、長く待たせないため）
+            # साझा खाते पर स्विच करने में देरी से बचने के लिए अधिक से अधिक एक बार फिर कोशिश करें।
             bedrock_client = boto3.client('bedrock-runtime', region_name=bedrock_region,
                                           config=Config(retries={"mode": "standard", "max_attempts": 2}))
             print(f"Initialized Bedrock client in region: {bedrock_region}")
 
-        # event には、ログインのトークン（Authorization ヘッダー）やメールアドレスが
-        # 含まれるため、ログにはそのまま書かない
+        # इवेंट में Authorization हेडर के लॉगिन टोकन और ईमेल पते हो सकते हैं,
+        # इसलिए पूरे इवेंट को बिना फ़िल्टर किए लॉग न करें।
 
-        # リクエストボディの解析
+        # रिक्वेस्ट बॉडी पार्स करें।
         message, conversation_history = parse_request(event)
 
         print("Processing message:", message)
         print("Using model:", MODEL_ID)
 
-        # 会話履歴を使用
+        # बातचीत की हिस्ट्री इस्तेमाल करें।
         messages = conversation_history.copy()
 
-        # ユーザーメッセージを追加
+        # यूज़र का मैसेज जोड़ें।
         messages.append({
             "role": "user",
             "content": message
         })
 
-        # Nova Liteモデル用のリクエストペイロードを構築
-        # 会話履歴を含める
+        # Nova Lite के लिए रिक्वेस्ट पेलोड बनाएँ।
+        # बातचीत की हिस्ट्री शामिल करें।
         bedrock_messages = []
         for msg in messages:
             if msg["role"] == "user":
@@ -188,7 +188,7 @@ def lambda_handler(event, context):
                     "content": [{"text": msg["content"]}]
                 })
 
-        # invoke_model用のリクエストペイロード
+        # invoke_model का रिक्वेस्ट पेलोड
         request_payload = {
             "messages": bedrock_messages,
             "inferenceConfig": {
@@ -199,34 +199,34 @@ def lambda_handler(event, context):
             }
         }
 
-        # ensure_ascii=False：日本語を \uXXXX ではなく、読める文字のままログに書く
+        # यूनिकोड को एस्केप सीक्वेंस के बिना पढ़ने योग्य रखने के लिए ensure_ascii=False इस्तेमाल करें।
         print("Calling Bedrock invoke_model API with payload:", json.dumps(request_payload, ensure_ascii=False))
 
-        # invoke_model APIを呼び出し（自分のアカウントで使えないときは、共有の Bedrock を使う）
+        # invoke_model कॉल करें। इस खाते में Bedrock उपलब्ध न हो तो साझा Bedrock इस्तेमाल करें।
         response = invoke_bedrock(
             modelId=MODEL_ID,
             body=json.dumps(request_payload),
             contentType="application/json"
         )
 
-        # レスポンスを解析
+        # रिस्पॉन्स पार्स करें।
         response_body = json.loads(response['body'].read())
         print("Bedrock response:", json.dumps(response_body, default=str, ensure_ascii=False))
 
-        # 応答の検証
+        # रिस्पॉन्स की जाँच करें।
         if not response_body.get('output') or not response_body['output'].get('message') or not response_body['output']['message'].get('content'):
             raise Exception("No response content from the model")
 
-        # アシスタントの応答を取得
+        # असिस्टेंट का जवाब निकालें।
         assistant_response = response_body['output']['message']['content'][0]['text']
 
-        # アシスタントの応答を会話履歴に追加
+        # असिस्टेंट का जवाब हिस्ट्री में जोड़ें।
         messages.append({
             "role": "assistant",
             "content": assistant_response
         })
 
-        # 成功レスポンスの返却
+        # सफलता का रिस्पॉन्स लौटाएँ।
         return make_response(200, {
             "success": True,
             "response": assistant_response,
@@ -241,7 +241,7 @@ def lambda_handler(event, context):
         })
 
     except Exception as error:
-        # 詳しい内容はログにだけ書く（ロールの ARN などを画面に返さない）
+        # भूमिका ARN जैसे डीबग विवरण सिर्फ़ लॉग में रखें।
         print("Error:", str(error))
         return make_response(500, {
             "success": False,
