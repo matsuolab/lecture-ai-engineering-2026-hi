@@ -37,8 +37,8 @@ Sync fork में टकराव का संदेश, Pull Request बन�
 पाठ्यक्रम रिपॉज़िटरी के अभ्यास शुरू होने के कोड (`lec04-start` टैग) से ब्रांच बनाएँ:
 
 ```bash
-git fetch https://github.com/matsuolab/lecture-ai-engineering-2026.git tag lec04-start
-git switch -c lec04 lec04-start
+git fetch --no-tags https://github.com/matsuolab/lecture-ai-engineering-2026-hi.git refs/tags/lec04-start
+git switch -c lec04 FETCH_HEAD
 ```
 
 ### आज के मूल्यांकन की रूपरेखा

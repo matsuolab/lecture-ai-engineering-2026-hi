@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "label": "before",
+    "n": 21,
+    "format_rate": 0.09523809523809523,
+    "content_rate": 0.0,
+    "both_rate": 0.0,
+    "seconds": 58.9
+  },
+  "rows": [
+    {
+      "question": "जमा करने की समय सीमा क्या है?",
+      "raw": "{\"answer\": \"30 सितंबर को 23:59 बजे\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "अंतिम तारीख और समय बताएँ",
+      "raw": "{\"answer\": \"30 सितंबर को 23:59 बजे\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "असाइनमेंट कब और कितने बजे तक है",
+      "raw": "{\"answer\": \"30 सितंबर को 23:59 बजे\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "जमा करने की जगह क्या है?",
+      "raw": "{\"answer\": \"अध्ययन पोर्टल का असाइनमेंट अनुभाग\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "असाइनमेंट कहाँ जमा होगा",
+      "raw": "{\"answer\": \"अध्ययन पोर्टल के असाइनमेंट अनुभाग में जमा करने की जगह चुनें और एक PDF फ़ाइल जमा करें। हर मंगलवार 17:00–18:00 के परामर्श समय में जमा करें।\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "जमा करने का स्थान बताएँ",
+      "raw": "{\"answer\": \"अध्ययन पोर्टल का असाइनमेंट अनुभाग\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "क्या PDF के अलावा कुछ और जमा कर सकते हैं",
+      "raw": "{\"answer\": \"पुष्टि आवश्यक है\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "जमा की जाने वाली फ़ाइल किस प्रकार की है",
+      "raw": "{\"answer\": \"एक PDF फ़ाइल जिसका नाम student_id_assignment_number.pdf है\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "कितनी और किस प्रकार की फ़ाइल जमा करें",
+      "raw": "{\"answer\": \"एक PDF फ़ाइल, एक जमा करनी है\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "सलाह के लिए समय क्या है?",
+      "raw": "{\"answer\": \"मंगलवार को 17:00–18:00 का परामर्श समय\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "परामर्श समय का दिन और समय बताएँ",
+      "raw": "{\"answer\": \"मंगलवार 17:00–18:00\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "किस दिन और कब से प्रश्न पूछ सकते हैं",
+      "raw": "{\"answer\": \"मंगलवार 17:00–18:00\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "अंतिम समय के बाद क्या होगा",
+      "raw": "{\"answer\": \"समय सीमा के बाद 48 घंटे के भीतर अंक काटकर स्वीकार किया जाएगा।\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "अंतिम समय तक जमा न करें तो क्या होगा",
+      "raw": "{\"answer\": \"अंतिम समय से 48 घंटे के भीतर अंक काटकर स्वीकार किया जाएगा\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "क्या देर से जमा असाइनमेंट स्वीकार होगा",
+      "raw": "{\"answer\": \"पुष्टि आवश्यक है\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": false
+    },
+    {
+      "question": "अंक कब आएँगे",
+      "raw": "{\"answer\": \"पुष्टि आवश्यक है\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": true
+    },
+    {
+      "question": "क्या Lecture की रिकॉर्डिंग उपलब्ध होगी",
+      "raw": "{\"answer\": \"नहीं\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": true
+    },
+    {
+      "question": "क्या असाइनमेंट में अक्षरों की संख्या की कोई सीमा है?",
+      "raw": "{\"answer\": \"कोई नहीं\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": true
+    },
+    {
+      "question": "जमा काम पर प्रतिक्रिया मिलेगी?",
+      "raw": "{\"answer\": \"पुष्टि आवश्यक है\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": true
+    },
+    {
+      "question": "संदर्भ लिखने का कोई तय तरीका है?",
+      "raw": "{\"answer\": \"पुष्टि आवश्यक है\"}",
+      "format_ok": false,
+      "format_reason": "missing_key",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": true
+    },
+    {
+      "question": "परामर्श समय के लिए पहले बुकिंग चाहिए?",
+      "raw": "{\"answer\": \"नहीं\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": true
+    }
+  ]
+}

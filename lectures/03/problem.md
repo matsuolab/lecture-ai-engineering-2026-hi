@@ -34,8 +34,8 @@ git switch -c lec03
 पाठ्यक्रम रिपॉज़िटरी के शुरुआती कोड (`lec03-start` टैग) से ब्रांच बनाएँ।
 
 ```bash
-git fetch https://github.com/matsuolab/lecture-ai-engineering-2026.git tag lec03-start
-git switch -c lec03 lec03-start
+git fetch --no-tags https://github.com/matsuolab/lecture-ai-engineering-2026-hi.git refs/tags/lec03-start
+git switch -c lec03 FETCH_HEAD
 ```
 
 ### 2. एजेंट से वही प्रश्न पूछें जो Lecture 01 में पूछा था
