@@ -1,0 +1,28 @@
+{
+  "name": "AIE2026",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    // लेक्चर 03 के Pi डेमो और उन्नत अभ्यास के लिए।
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  },
+  "containerEnv": {
+    "PYDANTIC_AI_NO_BANNER": "1",
+    "UV_LINK_MODE": "copy"
+  },
+  // Codespace बनाते समय माँगे जाने वाले सीक्रेट।
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Google AI Studio में बनाई गई Gemini API कुंजी",
+      "documentationUrl": "https://aistudio.google.com/apikey"
+    }
+  },
+  "postCreateCommand": "pipx install uv && uv sync --frozen",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "GitHub.copilot-chat"],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+      }
+    }
+  }
+}

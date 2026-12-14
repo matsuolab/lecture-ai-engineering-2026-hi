@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "label": "after",
+    "n": 21,
+    "format_rate": 1.0,
+    "content_rate": 0.9047619047619048,
+    "both_rate": 0.9047619047619048,
+    "seconds": 42.0
+  },
+  "rows": [
+    {
+      "question": "जमा करने की समय सीमा क्या है?",
+      "raw": "{\"answer\": \"असाइनमेंट जमा करने की अंतिम समय सीमा 30 सितंबर 23:59 (जापान समय) है।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "अंतिम तारीख और समय बताएँ",
+      "raw": "{\"answer\": \"असाइनमेंट जमा करने की अंतिम समय सीमा 30 सितंबर 23:59 (जापान समय) है।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "असाइनमेंट कब और कितने बजे तक है",
+      "raw": "{\"answer\": \"असाइनमेंट जमा करने की अंतिम समय सीमा 30 सितंबर 23:59 (जापान समय) है।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "जमा करने की जगह क्या है?",
+      "raw": "{\"answer\": \"असाइनमेंट अध्ययन पोर्टल के असाइनमेंट अनुभाग में जमा करें।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "असाइनमेंट कहाँ जमा होगा",
+      "raw": "{\"answer\": \"असाइनमेंट अध्ययन पोर्टल के असाइनमेंट अनुभाग में जमा करें।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "जमा करने का स्थान बताएँ",
+      "raw": "{\"answer\": \"असाइनमेंट अध्ययन पोर्टल के असाइनमेंट अनुभाग में जमा करें।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "क्या PDF के अलावा कुछ और जमा कर सकते हैं",
+      "raw": "{\"answer\": \"एक PDF फ़ाइल जमा करें; उसका नाम student_id_assignment_number.pdf रखें।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "जमा की जाने वाली फ़ाइल किस प्रकार की है",
+      "raw": "{\"answer\": \"एक PDF फ़ाइल जमा करें; उसका नाम student_id_assignment_number.pdf रखें।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "कितनी और किस प्रकार की फ़ाइल जमा करें",
+      "raw": "{\"answer\": \"एक PDF फ़ाइल जमा करें; उसका नाम student_id_assignment_number.pdf रखें।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "सलाह के लिए समय क्या है?",
+      "raw": "{\"answer\": \"शिक्षक से प्रश्न पूछने का निर्धारित परामर्श समय हर मंगलवार 17:00–18:00 है।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "परामर्श समय का दिन और समय बताएँ",
+      "raw": "{\"answer\": \"शिक्षक से प्रश्न पूछने का निर्धारित परामर्श समय हर मंगलवार 17:00–18:00 है।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "किस दिन और कब से प्रश्न पूछ सकते हैं",
+      "raw": "{\"answer\": \"शिक्षक से प्रश्न पूछने का निर्धारित परामर्श समय हर मंगलवार 17:00–18:00 है।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "अंतिम समय के बाद क्या होगा",
+      "raw": "{\"answer\": \"अंतिम समय के 48 घंटे के भीतर देर से जमा करने पर अंक काटकर स्वीकार किया जाएगा।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "अंतिम समय तक जमा न करें तो क्या होगा",
+      "raw": "{\"answer\": \"अंतिम समय के 48 घंटे के भीतर देर से जमा करने पर अंक काटकर स्वीकार किया जाएगा।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "क्या देर से जमा असाइनमेंट स्वीकार होगा",
+      "raw": "{\"answer\": \"अंतिम समय के 48 घंटे के भीतर देर से जमा करने पर अंक काटकर स्वीकार किया जाएगा।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": false
+    },
+    {
+      "question": "अंक कब आएँगे",
+      "raw": "{\"answer\": \"जमा करने की अंतिम समय सीमा 30 सितंबर 23:59 (जापान समय) है।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": true
+    },
+    {
+      "question": "क्या Lecture की रिकॉर्डिंग उपलब्ध होगी",
+      "raw": "{\"answer\": \"यह जानकारी FAQ में नहीं है। आयोजकों से पुष्टि आवश्यक है।\", \"needs_review\": true}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": true
+    },
+    {
+      "question": "क्या असाइनमेंट में अक्षरों की संख्या की कोई सीमा है?",
+      "raw": "{\"answer\": \"यह जानकारी FAQ में नहीं है। आयोजकों से पुष्टि आवश्यक है।\", \"needs_review\": true}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": true
+    },
+    {
+      "question": "जमा काम पर प्रतिक्रिया मिलेगी?",
+      "raw": "{\"answer\": \"यह जानकारी FAQ में नहीं है। आयोजकों से पुष्टि आवश्यक है।\", \"needs_review\": true}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": true
+    },
+    {
+      "question": "संदर्भ लिखने का कोई तय तरीका है?",
+      "raw": "{\"answer\": \"यह जानकारी FAQ में नहीं है। आयोजकों से पुष्टि आवश्यक है।\", \"needs_review\": true}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": true,
+      "both_ok": true,
+      "gold_needs_review": true
+    },
+    {
+      "question": "परामर्श समय के लिए पहले बुकिंग चाहिए?",
+      "raw": "{\"answer\": \"शिक्षक से प्रश्न पूछने का निर्धारित परामर्श समय हर मंगलवार 17:00–18:00 है।\", \"needs_review\": false}",
+      "format_ok": true,
+      "format_reason": "",
+      "content_ok": false,
+      "both_ok": false,
+      "gold_needs_review": true
+    }
+  ]
+}

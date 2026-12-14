@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# API कुंजियों को Git से बाहर रखने के लिए Codespaces सीक्रेट इस्तेमाल करें।
+.env
+.env.*
+
+# लेक्चर 03 के होमवर्क का व्यक्तिगत लर्निंग लॉग निजी रखें।
+learning_log/
+
+# macOS
+.DS_Store
