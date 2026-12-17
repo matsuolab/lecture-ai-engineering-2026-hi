@@ -70,6 +70,12 @@ uv run python -m app.gate --stage 0
 uv run --with mlflow==3.18.0 mlflow server --backend-store-uri sqlite:///.cache/mlflow/mlflow.db --port 5000
 ```
 
+## लेक्चर 09 — open-quri चलाएँ, सिस्टम प्रॉम्प्ट में एक बदलाव करें और जवाबों की तुलना करें
+
+[अभ्यास और होमवर्क](lectures/09/problem.md) और [जमा करने का टेम्पलेट](lectures/09/answer.md) देखें।
+
+दिए गए इंडेक्स की ZIP फ़ाइल का इस्तेमाल करके [matsuolab/open-quri](https://github.com/matsuolab/open-quri) को Codespaces में या अपने कंप्यूटर पर चलाएँ। अपने नतीजे `answer.md` में लिखकर कोर्स की रिपॉज़िटरी के अपने फ़ोर्क में जमा करें।
+
 ## संरचना
 
 ```
