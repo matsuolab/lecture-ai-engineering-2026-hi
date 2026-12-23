@@ -27,7 +27,7 @@
 
 इंडेक्स में Quri (quri.omnicamp.us) के `aie-2026` कोर्स के लेक्चर 01 से 08 तक की सामग्री और पूरे कोर्स की साझा सामग्री का जापानी संस्करण है। यह सामग्री open-quri रिपॉज़िटरी से अलग दी जाती है। इंडेक्स उस फ़ोल्डर से डाउनलोड करें जिसे सिर्फ़ कोर्स के विद्यार्थी खोल सकते हैं।
 
-- [Google Drive पर पाठ्य सामग्री के इंडेक्स](https://drive.google.com/drive/folders/1kOOZ3clEJuBNbzxcH8nkg7p2XpcSaYO)
+- [Google Drive पर पाठ्य सामग्री के इंडेक्स](https://drive.google.com/drive/folders/1kOOZ3clEJuBNbzxcH8nkg7p2XpcSaYOi)
 
 | ZIP फ़ाइल | कब इस्तेमाल करें |
 |---|---|
